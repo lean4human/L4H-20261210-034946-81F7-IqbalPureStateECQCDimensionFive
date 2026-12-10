@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\psi$ be any normalized pure state of two five-dimensional systems $A$ and $B$.",
+      "id": "normalized-bipartite-pure-state",
+      "lean_fragment": "∀ (ψ : ZMod 5 × ZMod 5 → ℂ) (_hψ : star ψ ⬝ᵥ ψ = 1),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "M_0=F,\\qquad M_1=I_5,\\qquad M_{k+1}=D^kF\\quad(1\\le k\\le4),\n\\qquad F_{xa}=\\frac{\\omega^{xa}}{\\sqrt5},\\quad D_{xx}=\\omega^{x^2}.",
+      "id": "six-fixed-column-bases",
+      "lean_fragment": "noncomputable def IqbalECQC.bases (i : Fin 6) (a x : ZMod 5) : ℂ :=\n  if i = 1 then (Pi.single a (1 : ℂ) : ZMod 5 → ℂ) x else\n    ZMod.stdAddChar (((if i = 0 then 0 else (i.val - 1 : ℕ)) : ZMod 5) * x^2 + a*x) /\n      (Real.sqrt 5 : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both parties use the same column basis for each $i$. The joint law is\n$$\np_i(a,b)=\\left|\\sum_{x,y\\in\\mathbb Z/5\\mathbb Z}\n\\overline{(M_i)_{xa}}\\,\\overline{(M_i)_{yb}}\\,\\psi(x,y)\\right|^2.\n$$",
+      "id": "same-basis-born-law",
+      "lean_fragment": "noncomputable def IqbalECQC.jointLaw (i : Fin 6) (ψ : ZMod 5 × ZMod 5 → ℂ)\n    (ab : ZMod 5 × ZMod 5) : ℝ :=\n  Complex.normSq\n    (∑ xy, star (IqbalECQC.bases i ab.1 xy.1) * star (IqbalECQC.bases i ab.2 xy.2) * ψ xy)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use Shannon entropy for classical outcomes and von Neumann entropy for density matrices, in bits with $0\\log_2 0=0$.",
+      "id": "classical-information-and-bit-convention",
+      "lean_fragment": "noncomputable def IqbalECQC.classicalMI (p : ZMod 5 × ZMod 5 → ℝ) : ℝ :=\n  ∑ ab : ZMod 5 × ZMod 5,\n    p ab * Real.log (p ab / ((∑ b : ZMod 5, p (ab.1, b)) * (∑ a : ZMod 5, p (a, ab.2))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The premeasurement state is $\\rho_{AB}=|\\psi\\rangle\\langle\\psi|$, with $\\rho_A=\\operatorname{Tr}_B\\rho_{AB}$ and $\\rho_B=\\operatorname{Tr}_A\\rho_{AB}$. The quantum mutual information is $I(A:B)=H(\\rho_A)+H(\\rho_B)-H(\\rho_{AB})$.",
+      "id": "premeasurement-quantum-information",
+      "lean_fragment": "  let ρ := vecMulVec ψ (star ψ)\n  let ρA : Matrix (ZMod 5) (ZMod 5) ℂ := fun a c => ∑ b, ρ (a, b) (c, b)\n  let ρB : Matrix (ZMod 5) (ZMod 5) ℂ := fun b d => ∑ a, ρ (a, b) (a, d)\n  IqbalECQC.entropy (CStarMatrix.ofMatrix ρA) +\n    IqbalECQC.entropy (CStarMatrix.ofMatrix ρB) -\n    IqbalECQC.entropy (CStarMatrix.ofMatrix ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\min_{\\substack{S\\subseteq\\{0,1,2,3,4,5\\}\\\\|S|=5}}\n\\sum_{i\\in S} I(M_i^A:M_i^B)\\ \\le\\ I(A:B)?\n$$",
+      "id": "five-of-six-minimum-and-direction",
+      "lean_fragment": "    sInf {r : ℝ | ∃ S : Finset (Fin 6), S.card = 5 ∧\n      r = ∑ i ∈ S, IqbalECQC.classicalMI (IqbalECQC.jointLaw i ψ) / Real.log 2} ≤\n    IqbalECQC.quantumMI ψ / Real.log 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b2fac0bcd6487b59c1f90fdac908a4608415c289",
+  "reading": {
+    "en": {
+      "contribution": "This target fixes the six measurement bases, the normalized pure-state domain and the bit convention so a disproof can be checked against the exact quantified assertion.",
+      "credit": "Hasan Iqbal poses pure-state ECQC in arXiv:2509.08286v2. The five-dimensional disproof is credited to TrureTuring’s PureStateECQCRefutation.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "The five-dimensional case tests whether purity already bounds the sum of the five smallest same-basis measurement correlations by the shared quantum mutual information.",
+      "statement": "Let $\\psi$ be any normalized pure state of two five-dimensional systems $A$ and $B$. For each $i\\in\\{0,1,2,3,4,5\\}$, measure each subsystem in the column basis of $M_i$ specified below and denote the outcomes by $M_i^A$ and $M_i^B$. Does every such $\\psi$ satisfy\n$$\n\\min_{\\substack{S\\subseteq\\{0,1,2,3,4,5\\}\\\\|S|=5}}\n\\sum_{i\\in S} I(M_i^A:M_i^B)\\ \\le\\ I(A:B)?\n$$\nHere $I(M_i^A:M_i^B)$ is the classical mutual information of the two outcomes and $I(A:B)$ is the quantum mutual information before measurement.",
+      "title": "Iqbal’s Extended Complementary Quantum Correlations conjecture for bipartite pure states in local dimension five"
+    },
+    "zh": {
+      "contribution": "冻结命题固定六组测量基、归一化两体纯态的定义域和比特约定，使否证可以针对同一个全称命题接受检查。",
+      "credit": "纯态 ECQC 问题来自 Hasan Iqbal 的 arXiv:2509.08286v2。局部五维情形的否证归于 TrureTuring 固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 的 PureStateECQCRefutation.result。",
+      "motivation": "这一五维情形检验纯态条件是否足以用测量前的量子互信息控制从六个同基测量互信息中选出的最小五项和。",
+      "statement": "设 $\\psi$ 是两个五维子系统 $A$ 与 $B$ 的任意归一化纯态。对每个 $i\\in\\{0,1,2,3,4,5\\}$，双方各自在下述 $M_i$ 的列基上测量，所得结果分别记为 $M_i^A$ 与 $M_i^B$。每个这样的 $\\psi$ 是否都满足\n$$\n\\min_{\\substack{S\\subseteq\\{0,1,2,3,4,5\\}\\\\|S|=5}}\n\\sum_{i\\in S} I(M_i^A:M_i^B)\\ \\le\\ I(A:B)?\n$$\n其中 $I(M_i^A:M_i^B)$ 是双方测量结果的经典互信息，$I(A:B)$ 是测量前的量子互信息。",
+      "title": "Iqbal 的扩展互补量子关联猜想在局部五维两体纯态上的情形"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-034946-81F7-IqbalPureStateECQCDimensionFive",
+  "review_scope": {
+    "boundary_cases": "Zero amplitudes, zero outcome probabilities and zero density eigenvalues are allowed. The zero-log convention applies at zero, and coinciding values of different five-setting sums preserve the minimum.",
+    "correspondence": {
+      "conclusion": "The least five-setting classical information sum, measured in bits, is bounded above by the quantum mutual information of the pure state prior to measurement.",
+      "correspondence": "The six index sets in the minimum are the choices of an omitted setting. Lean’s real infimum gives that minimum because the set of attainable sums is finite and nonempty.",
+      "definitions": "Section 2 supplies quantum and postmeasurement mutual information, partial traces and the base-two convention. The Born law uses the same column basis on both sides, with a separately indexed column and conjugate entry for each outcome.",
+      "hypotheses": "The two local index sets have five elements each. The state is any complex pure vector satisfying star ψ dotted with ψ equal to one. The six bases are fixed by the cited source.",
+      "reviewer": "site-review-QBewW6HvvvuxUPPF34HHRyoVJH7xEJIAF9ac9qA1Cbo",
+      "scope": "This registration takes the positive universal pure-state claim for Iqbal’s specified dimension-five family. The original paper’s simulations leave the universal claim open. TrureTuring’s result provides the separately credited disproof.",
+      "source_statement": "Iqbal raises the pure-state analytic question in arXiv:2509.08286v2 §5 p. 24. The affirmative proposition uses §3.1 Conjecture 3.1 Eq. (6) at local dimension five and the specific bases of §4.4.2 pp. 22–23."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite sums, additive characters, matrix operations, real logarithms, infimum and the continuous functional calculus. The TrureTuring dependency belongs to the candidate disproof.",
+    "domains": "Normalized vectors have complex coefficients over ZMod 5 × ZMod 5. Fin 6 indexes settings and ZMod 5 indexes each local row, column and measurement outcome.",
+    "nonvacuity": "The computational vector supported at (0,0) with coefficient one is normalized. A five-element setting set exists by dropping any one of the six indices.",
+    "preparer": "site-publication-b2fac0bcd6487b59c1f90fdac908a4608415c289",
+    "reviewer": "site-review-QBewW6HvvvuxUPPF34HHRyoVJH7xEJIAF9ac9qA1Cbo",
+    "source_sha256": "2329fb875a550cd5bd63510fc3295730f620acd7aad97cc72b48f6f905938f82",
+    "target_digest": "4c9004fc6aa66a6414da09f9bc21a8a6d411fb8744308f7affe3957b94ffc5c2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hasan Iqbal"
+    ],
+    "locator": "§5, Closing Remarks and Future Works, p. 24. Use Conjecture 3.1, Eq. (6), §3.1, p. 6, on pure states in local dimension five with the six bases of §4.4.2, pp. 22–23.",
+    "path": "README.md",
+    "prior_credit": "Hasan Iqbal posed the pure-state ECQC question. TrureTuring refutes its local dimension-five instance with the six stated same-basis measurements in D5.S3.Quantum.Information.PureStateECQCRefutation.result at 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "b2fac0bcd6487b59c1f90fdac908a4608415c289",
+    "sha256": "2329fb875a550cd5bd63510fc3295730f620acd7aad97cc72b48f6f905938f82"
+  },
+  "source_digest": "2329fb875a550cd5bd63510fc3295730f620acd7aad97cc72b48f6f905938f82",
+  "sources": {
+    "README.md": {
+      "sha256": "2329fb875a550cd5bd63510fc3295730f620acd7aad97cc72b48f6f905938f82"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators CStarAlgebra ComplexOrder Matrix MatrixOrder\n\n/-- Columns of the six bases in Iqbal, arXiv:2509.08286v2, pp. 22–23. -/\nnoncomputable def IqbalECQC.bases (i : Fin 6) (a x : ZMod 5) : ℂ :=\n  if i = 1 then (Pi.single a (1 : ℂ) : ZMod 5 → ℂ) x else\n    ZMod.stdAddChar (((if i = 0 then 0 else (i.val - 1 : ℕ)) : ZMod 5) * x^2 + a*x) /\n      (Real.sqrt 5 : ℂ)\n\n/-- Both parties measure in the indicated column basis. -/\nnoncomputable def IqbalECQC.jointLaw (i : Fin 6) (ψ : ZMod 5 × ZMod 5 → ℂ)\n    (ab : ZMod 5 × ZMod 5) : ℝ :=\n  Complex.normSq\n    (∑ xy, star (IqbalECQC.bases i ab.1 xy.1) * star (IqbalECQC.bases i ab.2 xy.2) * ψ xy)\n\n/-- Classical mutual information in nats. -/\nnoncomputable def IqbalECQC.classicalMI (p : ZMod 5 × ZMod 5 → ℝ) : ℝ :=\n  ∑ ab : ZMod 5 × ZMod 5,\n    p ab * Real.log (p ab / ((∑ b : ZMod 5, p (ab.1, b)) * (∑ a : ZMod 5, p (a, ab.2))))\n\n/-- Von Neumann entropy in nats via the positive matrix functional calculus. -/\nnoncomputable def IqbalECQC.entropy {n : Type*} [Fintype n] [DecidableEq n]\n    (ρ : CStarMatrix n n ℂ) : ℝ :=\n  -(Matrix.trace (ρ * CFC.log ρ)).re\n\n/-- Quantum mutual information of the pure density matrix and its partial traces, in nats. -/\nnoncomputable def IqbalECQC.quantumMI (ψ : ZMod 5 × ZMod 5 → ℂ) : ℝ :=\n  let ρ := vecMulVec ψ (star ψ)\n  let ρA : Matrix (ZMod 5) (ZMod 5) ℂ := fun a c => ∑ b, ρ (a, b) (c, b)\n  let ρB : Matrix (ZMod 5) (ZMod 5) ℂ := fun b d => ∑ a, ρ (a, b) (a, d)\n  IqbalECQC.entropy (CStarMatrix.ofMatrix ρA) +\n    IqbalECQC.entropy (CStarMatrix.ofMatrix ρB) -\n    IqbalECQC.entropy (CStarMatrix.ofMatrix ρ)\n\n/-- Equation (6) for all normalized pure states with the six fixed bases in dimension five. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (ψ : ZMod 5 × ZMod 5 → ℂ) (_hψ : star ψ ⬝ᵥ ψ = 1),\n    sInf {r : ℝ | ∃ S : Finset (Fin 6), S.card = 5 ∧\n      r = ∑ i ∈ S, IqbalECQC.classicalMI (IqbalECQC.jointLaw i ψ) / Real.log 2} ≤\n    IqbalECQC.quantumMI ψ / Real.log 2\n",
+    "state": "preparing",
+    "target_digest": "4c9004fc6aa66a6414da09f9bc21a8a6d411fb8744308f7affe3957b94ffc5c2"
+  },
+  "target_id": "proposition"
+}
