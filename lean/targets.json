@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-034946-81F7-IqbalPureStateECQCDimensionFive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\psi$ be any normalized pure state of two five-dimensional systems $A$ and $B$. For each $i\\in\\{0,1,2,3,4,5\\}$, measure each subsystem in the column basis of $M_i$ specified below and denote the outcomes by $M_i^A$ and $M_i^B$. Does every such $\\psi$ satisfy\n$$\n\\min_{\\substack{S\\subseteq\\{0,1,2,3,4,5\\}\\\\|S|=5}}\n\\sum_{i\\in S} I(M_i^A:M_i^B)\\ \\le\\ I(A:B)?\n$$\nHere $I(M_i^A:M_i^B)$ is the classical mutual information of the two outcomes and $I(A:B)$ is the quantum mutual information before measurement.",
+          "title": "Iqbal’s Extended Complementary Quantum Correlations conjecture for bipartite pure states in local dimension five",
+          "value": "The conjecture asks whether purity alone bounds the smallest five-measurement sum by the original quantum mutual information in Iqbal’s dimension-five example."
+        },
+        "zh": {
+          "statement": "设 $\\psi$ 是两个五维子系统 $A$ 与 $B$ 的任意归一化纯态。对每个 $i\\in\\{0,1,2,3,4,5\\}$，双方各自在下述 $M_i$ 的列基上测量，所得结果分别记为 $M_i^A$ 与 $M_i^B$。每个这样的 $\\psi$ 是否都满足\n$$\n\\min_{\\substack{S\\subseteq\\{0,1,2,3,4,5\\}\\\\|S|=5}}\n\\sum_{i\\in S} I(M_i^A:M_i^B)\\ \\le\\ I(A:B)?\n$$\n其中 $I(M_i^A:M_i^B)$ 是双方测量结果的经典互信息，$I(A:B)$ 是测量前的量子互信息。",
+          "title": "Iqbal 的扩展互补量子关联猜想在局部五维两体纯态上的情形",
+          "value": "在 Iqbal 指定的五维测量中，猜想询问仅凭纯态条件，能否用测量前的量子互信息控制五项测量互信息之和的最小值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hasan Iqbal"
+        ],
+        "locator": "§5, Closing Remarks and Future Works, p. 24. Use Conjecture 3.1, Eq. (6), §3.1, p. 6, on pure states in local dimension five with the six bases of §4.4.2, pp. 22–23.",
+        "path": "README.md",
+        "prior_credit": "Hasan Iqbal posed the pure-state ECQC question. TrureTuring refutes its local dimension-five instance with the six stated same-basis measurements in D5.S3.Quantum.Information.PureStateECQCRefutation.result at 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "b2fac0bcd6487b59c1f90fdac908a4608415c289",
+        "sha256": "2329fb875a550cd5bd63510fc3295730f620acd7aad97cc72b48f6f905938f82"
+      },
+      "state": "preparing",
+      "target_digest": "4c9004fc6aa66a6414da09f9bc21a8a6d411fb8744308f7affe3957b94ffc5c2"
+    }
+  }
 }
