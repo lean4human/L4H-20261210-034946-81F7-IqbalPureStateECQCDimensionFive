@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero coefficients, product states, and all Schmidt ranks from one through five are included. The zero vector fails unit normalization.",
+      "clause": "normalized-bipartite-pure-state",
+      "conclusion": "Each normalized array is tested against the common information inequality defined by the remaining clauses.",
+      "definitions": "The product index identifies amplitudes ψ(x,y) in the computational product basis of two copies of the five-dimensional complex Hilbert space.",
+      "dependencies": "Mathlib supplies the product index, complex conjugation, and the finite dot product that encodes the Hilbert-space norm.",
+      "hypotheses": "The hypothesis star ψ dotted with ψ sums conjugate(ψ(x,y)) times ψ(x,y), so its complex equality to one is exactly the real squared norm condition.",
+      "nonvacuity": "The array supported only at (0,0) with coefficient one has squared norm one, giving an explicit inhabitant of the hypothesis.",
+      "quantifiers": "The universal binder ranges over every complex coefficient array on two five-element local index sets, with a proof of unit squared norm for each array.",
+      "scope_and_credit": "Iqbal restricts the question to pure states in §5. Here §4.4.2 fixes the local dimension to five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one uses the identity independently of the natural subtraction. Index zero uses exponent coefficient zero explicitly.",
+      "clause": "six-fixed-column-bases",
+      "conclusion": "The branch for i = 0 is F. At i = 2, 3, 4, 5 the exponent coefficient is respectively 1, 2, 3, 4, giving D through D to the fourth power times F.",
+      "definitions": "The identity branch is the Kronecker delta. The other branch gives entry at row x and column a as the standard character at k x² + ax divided by square root of five.",
+      "dependencies": "Mathlib provides the standard additive character on ZMod 5, Pi.single for the computational column, and Real.sqrt for the normalization.",
+      "hypotheses": "The basis family is fixed data. D is diagonal with entries ω to the power x², where ω is the positive-phase fifth root of unity.",
+      "nonvacuity": "All six indices represent orthonormal bases, since the normalized Fourier matrix is unitary and each diagonal phase factor has modulus one.",
+      "quantifiers": "The index i runs over six fixed measurements, with every outcome label a and component x ranging over ZMod 5.",
+      "scope_and_credit": "These are Iqbal’s specified matrices in §4.4.2 pp. 22–23, generated as in bibliography item [25].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero overlaps give zero joint probabilities. At i = 1 the Kronecker-delta columns reduce the formula to the squared computational coefficient.",
+      "clause": "same-basis-born-law",
+      "conclusion": "The finite sum over (x,y), followed by Complex.normSq, yields the probability p_i(a,b) supplied to the classical mutual information.",
+      "definitions": "The two star operations are the conjugate entries of the same basis’s two columns, implementing the two bra factors in the Born amplitude.",
+      "dependencies": "The formula uses the six fixed columns, scalar conjugation, finite summation, and the squared norm of a complex number.",
+      "hypotheses": "Normalization of ψ together with orthonormality of the product basis makes the joint outcomes probabilities of total mass one.",
+      "nonvacuity": "The computational product state at (0,0) produces a unit point mass for the computational setting, consistent with the general normalization.",
+      "quantifiers": "For each common setting i there is one joint law on all twenty-five ordered pairs of outcomes (a,b).",
+      "scope_and_credit": "The same-setting convention is stated in §2 and exemplified by the two-sided projections in §4.3.1, including Eq. (29) on p. 17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Where joint mass vanishes the summand is zero under Lean’s total real logarithm and zero coefficient. A positive joint mass ensures both corresponding marginals are positive.",
+      "clause": "classical-information-and-bit-convention",
+      "conclusion": "Expanding the log ratio for positive joint probabilities yields the two marginal entropies minus joint entropy. The target divides this natural-log sum by Real.log 2 to obtain bits.",
+      "definitions": "The first marginal sums over the second coordinate and the second marginal sums over the first. The log ratio represents mutual information as relative entropy of the joint law against their product.",
+      "dependencies": "The marginal sums, real logarithm, and base conversion are explicit Mathlib expressions, with Real.log 2 positive.",
+      "hypotheses": "The relative-entropy and Shannon-entropy expressions agree for the finite probability laws produced by the normalized state and the projective bases.",
+      "nonvacuity": "The joint laws include deterministic distributions, whose entropy and mutual information are zero under the stated convention.",
+      "quantifiers": "For each state and each same-basis setting, the classical mutual information sums over every ordered pair of local outcomes.",
+      "scope_and_credit": "The measurement mutual information and base-two zero-log convention come from §2 p. 3. The finite relative-entropy expression is their equivalent encoding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The CFC log and trace expression implements the spectral minus-sum of eigenvalue times log eigenvalue, with every zero eigenvalue contributing zero.",
+      "clause": "premeasurement-quantum-information",
+      "conclusion": "The quantumMI body adds the two marginal entropies and subtracts the joint entropy. The final right-hand side divides by Real.log 2 to use bits.",
+      "definitions": "The outer product forms the pure density matrix. The first trace contracts the B index and the second trace contracts the A index.",
+      "dependencies": "Mathlib supplies vecMulVec, coordinate sums, the CStarMatrix representation and the matrix functional calculus used in the entropy definition.",
+      "hypotheses": "Unit norm makes the rank-one outer product a positive trace-one density matrix, and both partial traces remain positive and trace one.",
+      "nonvacuity": "The normalized computational product vector gives a rank-one global density and rank-one local densities, a valid case including zero eigenvalues.",
+      "quantifiers": "There is one premeasurement quantum mutual information for each state, shared by every choice of five settings.",
+      "scope_and_credit": "The premeasurement information and the labels for both partial traces follow §2 p. 3. The dimension and purity are fixed by the selected specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal measurement information or equal candidate sums can collapse the image to fewer values while preserving the minimum. Equality in the bound is included.",
+      "clause": "five-of-six-minimum-and-direction",
+      "conclusion": "The minimum sum of five classical mutual informations is at most the shared premeasurement quantum mutual information. Both sides are converted to bits.",
+      "definitions": "The set of real sums is the finite image of the six five-element index sets, so its infimum equals the attained minimum.",
+      "dependencies": "The finite index type, finite-set cardinality, finite summation and real infimum realize Eq. (6), with per-term division equivalent to converting the sum.",
+      "hypotheses": "The only state hypothesis is unit normalization. The cardinality restriction belongs to the internal minimum over settings.",
+      "nonvacuity": "For example, omitting index five gives a valid index set and sum for every state, so the set whose infimum is taken is nonempty.",
+      "quantifiers": "For every normalized pure vector, the infimum ranges over the values obtained by choosing any five distinct indices from the fixed six.",
+      "scope_and_credit": "Iqbal’s Eq. (6) in §3.1, specialized with §4.4.2 and §5, supplies the affirmative proposition. The separately credited TrureTuring theorem negates it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "162d930801681f272aaa506d0569f49e825d898f1d5e399c86f22c0d8594be6c",
+  "repository": "lean4human/L4H-20261210-034946-81F7-IqbalPureStateECQCDimensionFive",
+  "reviewer_operation": "site-review-QBewW6HvvvuxUPPF34HHRyoVJH7xEJIAF9ac9qA1Cbo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README supplies the dimension, universal pure-state normalization, all six matrices, the same-basis joint law, the information definitions and units, and the five-of-six inequality. The six anchored clauses account for these obligations and for the affirmative direction of Eq. (6). Pages 22–24 identify the measurements and the pure-state specialization, while p. 3 fixes the outcomes, partial traces and entropy convention. The prior disproof has its own attribution and fixed declaration.",
+  "source_digest": "2329fb875a550cd5bd63510fc3295730f620acd7aad97cc72b48f6f905938f82",
+  "target_id": "proposition"
+}
